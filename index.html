@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honey-Hair-Bar | Bochum | Premium Friseursalon + Cocktailbar</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="author" content="Jörg Maffei">
+    <meta name="description" content="Erleben Sie exklusive Haarkunst in Bochum. Honey-Hair-Bar vereint präzise Schnitte, meisterhafte Colorationen und die exklusive Atmosphäre eines privaten Ateliers.">
+    <meta name="keywords" content="Friseur Bochum, Honey-Hair-Bar, Jörg Maffei, Balayage Bochum, Luxus Friseur, Friseursalon, Cocktailbar Bochum, Haarschnitt, Colorist, Brautfrisur">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="http://www.honey-hair-bar.de/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Honey-Hair-Bar | Bochum | Premium Friseursalon">
+    <meta property="og:description" content="Exklusive Haarkunst trifft auf brutalistische Ästhetik. Ihr privates Atelier in Bochum.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://www.honey-hair-bar.de/">
+    <meta property="og:image" content="images/hero_bg.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ----------------------------------------------------
+           DESIGN SYSTEM & VARIABLES
+           ---------------------------------------------------- */
+        :root {
+            --bg-color: #0D0D0D;
+            --bg-card: #141414;
+            --bg-card-hover: #1E1E1E;
+            --accent-primary: #E8E0D0; /* Warm Bone/Ivory */
+            --accent-highlight: #B07D5A; /* Muted Copper */
+            --text-color: #F0EDE8; /* Off-White */
+            --text-muted: #8E8A82;
+            --border-color: rgba(232, 224, 208, 0.15);
+            --border-hover: rgba(176, 125, 90, 0.4);
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            --transition-fast: all 0.25s ease;
+        }
+
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-highlight);
+        }
+
+        /* Fine Film Grain Overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Typography Utilities */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 300;
+            letter-spacing: -0.01em;
+        }
+
+        h2 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            color: var(--accent-primary);
+        }
+
+        p {
+            font-weight: 300;
+            color: var(--text-color);
+            font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent-highlight);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .section-label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 20px;
+            height: 1px;
+            background-color: var(--accent-highlight);
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent-primary);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        .custom-cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent-highlight);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        .hover-active .custom-cursor {
+            width: 50px;
+            height: 50px;
+            border-color: var(--accent-highlight);
+            background-color: rgba(176, 125, 90, 0.05);
+        }
+
+        /* Buttons & CTAs */
+        .btn-premium {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.1rem 2.8rem;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--bg-color);
+            background-color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-highlight);
+            transition: var(--transition-smooth);
+            z-index: 0;
+        }
+
+        .btn-premium span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-premium:hover {
+            color: var(--text-color);
+            border-color: var(--accent-highlight);
+        }
+
+        .btn-premium:hover::before {
+            left: 0;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-highlight);
+            color: var(--text-color);
+        }
+
+        /* Interactive Grid Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4%;
+        }
+
+        /* ----------------------------------------------------
+           NAVIGATION STYLES
+           ---------------------------------------------------- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.8rem 0;
+            transition: var(--transition-smooth);
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            background-color: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: var(--accent-primary);
+        }
+
+        .logo span {
+            color: var(--accent-highlight);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 400;
+            color: var(--text-muted);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-highlight);
+            transition: var(--transition-fast);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-color);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.5rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .menu-bar {
+            width: 25px;
+            height: 1px;
+            background-color: var(--accent-primary);
+            transition: var(--transition-fast);
+        }
+
+        .menu-toggle.active .menu-bar:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+            background-color: var(--accent-highlight);
+        }
+
+        .menu-toggle.active .menu-bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active .menu-bar:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+            background-color: var(--accent-highlight);
+        }
+
+        /* ----------------------------------------------------
+           HERO SECTION WITH SCROLL-SPLITTING ANIMATION
+           ---------------------------------------------------- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(13, 13, 13, 0.4), rgba(13, 13, 13, 0.9)), url('images/hero_bg.png');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            transform: scale(1.05);
+            transition: transform 0.5s ease-out;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 4%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Breathing Scroll-splitting text styling */
+        .split-headline {
+            font-size: clamp(3rem, 8vw, 7.5rem);
+            font-family: var(--font-display);
+            font-weight: 300;
+            line-height: 1.0;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            color: var(--accent-primary);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+            user-select: none;
+            will-change: transform, opacity;
+        }
+
+        .split-part {
+            display: inline-block;
+            transition: transform 0.1s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+
+        .split-part-1 {
+            color: var(--accent-primary);
+        }
+
+        .split-part-2 {
+            font-style: italic;
+            color: var(--accent-highlight);
+            font-family: var(--font-display);
+            font-weight: 300;
+            margin-top: 0.2em;
+        }
+
+        .hero-cta-wrap {
+            opacity: 1;
+            transition: var(--transition-smooth);
+            transform: translateY(0);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--accent-highlight), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-primary);
+            animation: scroll-anim 2s infinite cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        @keyframes scroll-anim {
+            0% { transform: translateY(-100%); }
+            80%, 100% { transform: translateY(100%); }
+        }
+
+        /* ----------------------------------------------------
+           ÜBER UNS SECTION (2 COLUMNS)
+           ---------------------------------------------------- */
+        .about {
+            padding: 10rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 8%;
+            align-items: center;
+        }
+
+        .about-text-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about h2 {
+            margin-bottom: 2rem;
+        }
+
+        .about p {
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        .about p strong {
+            color: var(--text-color);
+            font-weight: 400;
+        }
+
+        .about-philosophy {
+            border-left: 2px solid var(--accent-highlight);
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .about-philosophy-title {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .about-philosophy-text {
+            font-style: italic;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .about-image-column {
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+        }
+
+        .about-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(105%);
+            transition: var(--transition-smooth);
+        }
+
+        .about-image-wrapper:hover .about-img {
+            transform: scale(1.05);
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .about-image-frame {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--accent-highlight);
+            z-index: -1;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .about-image-wrapper:hover ~ .about-image-frame {
+            transform: translate(-10px, -10px);
+        }
+
+        /* ----------------------------------------------------
+           LEISTUNGEN SECTION (SERVICES GRID)
+           ---------------------------------------------------- */
+        .services {
+            padding: 10rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .services-header {
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            aspect-ratio: 0.8;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-highlight);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition-smooth);
+        }
+
+        .service-icon {
+            color: var(--accent-highlight);
+            width: 40px;
+            height: 40px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .service-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.2;
+        }
+
+        .service-title {
+            font-size: 2.2rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .service-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .service-price {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--accent-highlight);
+            font-weight: 300;
+        }
+
+        .service-card:hover {
+            background-color: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-5px);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            color: var(--accent-primary);
+        }
+
+        .service-card:hover .service-title {
+            color: var(--text-color);
+        }
+
+        /* ----------------------------------------------------
+           GALERIE SECTION (ASYMMETRIC MASONRY GRID)
+           ---------------------------------------------------- */
+        .gallery {
+            padding: 10rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .gallery-header {
+            margin-bottom: 5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .gallery-header-text {
+            max-width: 500px;
+        }
+
+        .gallery-header p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            grid-auto-flow: dense;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-img-wrap {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) contrast(110%);
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.06);
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(13,13,13,0.9) 0%, rgba(13,13,13,0) 60%);
+            opacity: 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            transition: var(--transition-smooth);
+            z-index: 2;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-info {
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-info {
+            transform: translateY(0);
+        }
+
+        .gallery-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-highlight);
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-title {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--text-color);
+        }
+
+        /* Asymmetric Layout Definition */
+        .item-1 { grid-column: span 4; grid-row: span 2; aspect-ratio: 0.65; } /* Tall */
+        .item-2 { grid-column: span 5; aspect-ratio: 1.2; }
+        .item-3 { grid-column: span 3; aspect-ratio: 0.9; }
+        .item-4 { grid-column: span 4; aspect-ratio: 1; }
+        .item-5 { grid-column: span 4; aspect-ratio: 1; }
+        .item-6 { grid-column: span 4; grid-row: span 2; aspect-ratio: 0.75; }
+
+        /* Lightbox modal */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(13, 13, 13, 0.98);
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            background: none;
+            border: none;
+            color: var(--accent-primary);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 10px;
+            transition: var(--transition-fast);
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-highlight);
+            transform: scale(1.1);
+        }
+
+        .lightbox-content {
+            max-width: 85%;
+            max-height: 85vh;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 1px solid var(--border-color);
+        }
+
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* ----------------------------------------------------
+           TEAM SECTION (3 STYLISTS)
+           ---------------------------------------------------- */
+        .team {
+            padding: 10rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .team-header {
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .team-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .team-img-wrap {
+            aspect-ratio: 0.85;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) contrast(105%);
+            transition: var(--transition-smooth);
+        }
+
+        .team-card:hover .team-img {
+            transform: scale(1.05);
+            filter: grayscale(10%) contrast(100%);
+        }
+
+        .team-info {
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .team-name {
+            font-size: 2rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .team-title {
+            font-size: 0.75rem;
+            font-family: var(--font-body);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent-highlight);
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+        }
+
+        .team-bio {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .team-card:hover {
+            border-color: var(--border-hover);
+            background-color: var(--bg-card-hover);
+            transform: translateY(-5px);
+        }
+
+        /* ----------------------------------------------------
+           KONTAKT & BUCHUNG SECTION
+           ---------------------------------------------------- */
+        .contact {
+            padding: 10rem 0;
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 8%;
+        }
+
+        .contact-info-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-details {
+            margin-bottom: 4rem;
+        }
+
+        .contact h2 {
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-detail-item {
+            margin-bottom: 2.2rem;
+        }
+
+        .contact-detail-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-highlight);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .contact-detail-value {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--accent-primary);
+            font-weight: 300;
+        }
+
+        .contact-detail-value-body {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--text-color);
+            font-weight: 300;
+            margin-bottom: 0.3rem;
+        }
+
+        .cocktail-note {
+            background-color: rgba(176, 125, 90, 0.05);
+            border-left: 2px solid var(--accent-highlight);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            max-width: 480px;
+        }
+
+        .cocktail-note h4 {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .cocktail-note p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Booking Form Styles */
+        .booking-form-wrap {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 4rem 3.5rem;
+            position: relative;
+        }
+
+        .form-group {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.8rem 0;
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 300;
+            transition: var(--transition-fast);
+            outline: none;
+        }
+
+        .form-label {
+            position: absolute;
+            top: 0.8rem;
+            left: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+            pointer-events: none;
+            transition: var(--transition-fast);
+        }
+
+        /* Label float effect */
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: -1.2rem;
+            font-size: 0.7rem;
+            color: var(--accent-highlight);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .form-input:focus {
+            border-bottom-color: var(--accent-highlight);
+        }
+
+        select.form-input {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '↓';
+            font-size: 0.8rem;
+            position: absolute;
+            right: 0;
+            bottom: 10px;
+            color: var(--accent-primary);
+            pointer-events: none;
+        }
+
+        textarea.form-input {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+        }
+
+        /* Success notification overlays */
+        .success-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-card);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3rem;
+            z-index: 10;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .success-overlay.active {
+            display: flex;
+        }
+
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            border: 1px solid var(--accent-highlight);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: var(--accent-highlight);
+        }
+
+        .success-title {
+            font-size: 2.2rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+
+        .success-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 320px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ----------------------------------------------------
+           FOOTER SECTION
+           ---------------------------------------------------- */
+        footer {
+            background-color: #060606;
+            border-top: 1px solid var(--border-color);
+            padding: 5rem 0 3rem 0;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            letter-spacing: 0.15em;
+            color: var(--accent-primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition-fast);
+        }
+
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .social-link:hover {
+            color: var(--accent-highlight);
+            border-color: var(--accent-highlight);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(232, 224, 208, 0.05);
+            padding-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-link {
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-primary);
+        }
+
+        /* ----------------------------------------------------
+           MODAL STYLES (IMPRESSUM & DATENSCHUTZ)
+           ---------------------------------------------------- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(13, 13, 13, 0.98);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-wrapper {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(30px);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            padding: 4rem 3.5rem;
+        }
+
+        .modal.active .modal-wrapper {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: var(--accent-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 10px;
+            transition: var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            color: var(--accent-highlight);
+        }
+
+        .modal-content h3 {
+            font-size: 2.2rem;
+            color: var(--accent-primary);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .modal-content h4 {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--accent-highlight);
+            margin-top: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-content p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* ----------------------------------------------------
+           RESPONSIVENESS (MOBILE-FIRST)
+           ---------------------------------------------------- */
+        @media (max-width: 1100px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .service-card {
+                aspect-ratio: 0.95;
+            }
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            .team-card:last-child {
+                grid-column: span 2;
+                max-width: 50%;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 900px) {
+            /* Navigation Mobile */
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--bg-color);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: right 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+                z-index: 1000;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-cta {
+                width: 200px;
+                text-align: center;
+            }
+
+            /* Sections Grid to Single Column */
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .about-image-column {
+                justify-content: center;
+                order: -1; /* Image first on mobile about */
+            }
+
+            .about-image-wrapper {
+                max-width: 100%;
+            }
+
+            .gallery-grid {
+                gap: 1.5rem;
+            }
+
+            .gallery-item {
+                grid-column: span 6 !important;
+                aspect-ratio: 1 !important;
+            }
+
+            .gallery-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 5rem;
+            }
+
+            .custom-cursor, .custom-cursor-dot {
+                display: none; /* Hide custom cursor on mobile */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                aspect-ratio: 1.1;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-card:last-child {
+                grid-column: span 1;
+                max-width: 100%;
+            }
+
+            .gallery-item {
+                grid-column: span 12 !important;
+                aspect-ratio: 1.1 !important;
+            }
+
+            .booking-form-wrap {
+                padding: 3rem 1.8rem;
+            }
+
+            .modal-wrapper {
+                padding: 3rem 1.8rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Respect Prefers Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .split-part {
+                transform: none !important;
+                transition: none !important;
+            }
+            .custom-cursor, .custom-cursor-dot {
+                display: none !important;
+            }
+            .team-card, .service-card, .gallery-img, .about-img {
+                transition: none !important;
+                transform: none !important;
+            }
+            .team-card:hover .team-img, .gallery-item:hover .gallery-img, .about-image-wrapper:hover .about-img {
+                transform: none !important;
+            }
+            .hero-bg {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-dot" id="cursorDot"></div>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <a href="#hero" class="logo hover-target">HONEY<span>.</span></a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
+                <div class="menu-bar"></div>
+                <div class="menu-bar"></div>
+                <div class="menu-bar"></div>
+            </button>
+
+            <nav id="mainNav">
+                <a href="#about" class="nav-link hover-target">Über uns</a>
+                <a href="#services" class="nav-link hover-target">Leistungen</a>
+                <a href="#gallery" class="nav-link hover-target">Galerie</a>
+                <a href="#team" class="nav-link hover-target">Team</a>
+                <a href="#contact" class="nav-link hover-target">Kontakt</a>
+                <a href="#contact" class="btn-premium nav-cta hover-target"><span>Termin</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-bg" id="heroBg"></div>
+            <div class="hero-content">
+                <h1 class="split-headline" id="splitHeadline">
+                    <span class="split-part split-part-1" id="partLeft">Dein Haar.</span>
+                    <span class="split-part split-part-2" id="partRight">Dein Auftritt.</span>
+                </h1>
+                <div class="hero-cta-wrap">
+                    <a href="#contact" class="btn-premium hover-target"><span>Termin buchen</span></a>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <span>Scrollen</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- Über uns Section -->
+        <section class="about" id="about">
+            <div class="container about-grid">
+                <div class="about-text-column">
+                    <span class="section-label">01 / ÜBER UNS</span>
+                    <h2>Ein privates Atelier für Haarkunst.</h2>
+                    <p>
+                        Inmitten von Bochum vereinen wir die Präzision des modernen Handwerks mit dem rohen Charme brutalistischer Ästhetik. Hier wird Ihr Haar nicht nur geschnitten – es wird geformt, inszeniert und zelebriert.
+                    </p>
+                    <p>
+                        Gegründet von <strong>Jörg Maffei</strong> ist dieser Salon ein Statement gegen das Alltägliche. Eine Oase für Menschen, die kompromisslose Perfektion in einer ruhigen, exklusiven Atmosphäre suchen. 
+                    </p>
+                    <div class="about-philosophy">
+                        <h4 class="about-philosophy-title">Unsere Philosophie</h4>
+                        <p class="about-philosophy-text">
+                            "Kreativität braucht Raum zum Atmen. Bei uns erhalten Sie nicht einfach einen Schnitt, sondern ein auf Sie maßgeschneidertes, visuelles Konzept."
+                        </p>
+                    </div>
+                </div>
+                <div class="about-image-column">
+                    <div class="about-image-wrapper hover-target">
+                        <img src="images/about_bg.png" alt="High-End Hair Art Styling" class="about-img">
+                    </div>
+                    <div class="about-image-frame"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leistungen Section -->
+        <section class="services" id="services">
+            <div class="container">
+                <div class="services-header">
+                    <span class="section-label">02 / LEISTUNGEN</span>
+                    <h2>Das Atelier-Portfolio.</h2>
+                </div>
+                
+                <div class="services-grid">
+                    
+                    <!-- Card 1: Haarschnitt -->
+                    <div class="service-card hover-target">
+                        <div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M6 3v18M18 3v18M6 8h12M6 16h12" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="service-title">Haarschnitt</h3>
+                            <p class="service-desc">Individuelle Beratung, strukturgerechter Schnitt, typgerechte Formgebung und exklusives Finish.</p>
+                        </div>
+                        <div class="service-price">ab 75 €</div>
+                    </div>
+
+                    <!-- Card 2: Colorist -->
+                    <div class="service-card hover-target">
+                        <div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 22a8 8 0 1 0 0-16c-3 0-5.5 2-8 5 2.5 3 5 5 8 5z" />
+                                    <circle cx="12" cy="13" r="3" />
+                                </svg>
+                            </div>
+                            <h3 class="service-title">Colorist</h3>
+                            <p class="service-desc">Brillante Farbtöne, Nuancenveredelung und pflegende Versiegelungen für gesundes Glanz-Finish.</p>
+                        </div>
+                        <div class="service-price">ab 110 €</div>
+                    </div>
+
+                    <!-- Card 3: Balayage -->
+                    <div class="service-card hover-target">
+                        <div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2L2 22h20L12 2z" stroke-linejoin="round"/>
+                                    <path d="M12 8v8M9 13h6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="service-title">Balayage</h3>
+                            <p class="service-desc">Maßgeschneiderte Freihand-Farbtechniken für natürliche, fließende und sonnengeküsste Highlights.</p>
+                        </div>
+                        <div class="service-price">ab 160 €</div>
+                    </div>
+
+                    <!-- Card 4: Brautfrisur -->
+                    <div class="service-card hover-target">
+                        <div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 4s-8 4-8 10 8 6 8 6 8-4 8-10-8-10-8-10z" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="13" r="2"/>
+                                </svg>
+                            </div>
+                            <h3 class="service-title">Styling</h3>
+                            <p class="service-desc">Exklusives Event- und Brautstyling für den perfekten Auftritt, inklusive umfassendem Probetermin.</p>
+                        </div>
+                        <div class="service-price">ab 140 €</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Galerie Section -->
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <div class="gallery-header">
+                    <div class="gallery-header-text">
+                        <span class="section-label">03 / GALERIE</span>
+                        <h2>Visuelle Skulpturen.</h2>
+                        <p>Ein Einblick in unsere jüngsten Kreationen. Hoher Kontrast, klare Formen und ausdrucksstarke Persönlichkeiten.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-grid">
+                    
+                    <div class="gallery-item item-1 hover-target" data-src="images/gallery_1.png">
+                        <div class="gallery-img-wrap">
+                            <img src="images/gallery_1.png" alt="Editorial Hair Fashion" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <div class="gallery-tag">Avantgarde</div>
+                                    <h4 class="gallery-title">Sculptural Form</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item item-2 hover-target" data-src="images/about_bg.png">
+                        <div class="gallery-img-wrap">
+                            <img src="images/about_bg.png" alt="Geometrisches Styling" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <div class="gallery-tag">Modern Art</div>
+                                    <h4 class="gallery-title">Concrete Lines</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item item-3 hover-target" data-src="images/hero_bg.png">
+                        <div class="gallery-img-wrap">
+                            <img src="images/hero_bg.png" alt="High Fashion Hair Portrait" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <div class="gallery-tag">Editorial</div>
+                                    <h4 class="gallery-title">Silence & Light</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item item-4 hover-target" data-src="images/stylist_joerg.png">
+                        <div class="gallery-img-wrap">
+                            <img src="images/stylist_joerg.png" alt="Atelier Porträt Jörg" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <div class="gallery-tag">Signature</div>
+                                    <h4 class="gallery-title">Jörg Maffei</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item item-5 hover-target" data-src="images/stylist_sarah.png">
+                        <div class="gallery-img-wrap">
+                            <img src="images/stylist_sarah.png" alt="Atelier Porträt Sarah" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <div class="gallery-tag">Color Palette</div>
+                                    <h4 class="gallery-title">Chromatic Depth</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item item-6 hover-target" data-src="images/stylist_marc.png">
+                        <div class="gallery-img-wrap">
+                            <img src="images/stylist_marc.png" alt="Editorial Balayage Design" class="gallery-img">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <div class="gallery-tag">Balayage</div>
+                                    <h4 class="gallery-title">Sun-kissed Contrast</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team" id="team">
+            <div class="container">
+                <div class="team-header">
+                    <span class="section-label">04 / ATELIER TEAM</span>
+                    <h2>Die Architekten des Haars.</h2>
+                </div>
+
+                <div class="team-grid">
+                    
+                    <!-- Stylist 1: Jörg Maffei -->
+                    <div class="team-card hover-target">
+                        <div class="team-img-wrap">
+                            <img src="images/stylist_joerg.png" alt="Jörg Maffei" class="team-img">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Jörg Maffei</h3>
+                            <div class="team-title">Lead Stylist & Founder</div>
+                            <p class="team-bio">Mit über 20 Jahren Erfahrung in der Haarszene prägt Jörg die kreative Vision des Salons. Seine Schnitte sind tragbare Skulpturen.</p>
+                        </div>
+                    </div>
+
+                    <!-- Stylist 2: Sarah Keller -->
+                    <div class="team-card hover-target">
+                        <div class="team-img-wrap">
+                            <img src="images/stylist_sarah.png" alt="Sarah Keller" class="team-img">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Sarah Keller</h3>
+                            <div class="team-title">Master Colorist</div>
+                            <p class="team-bio">Ihre Leidenschaft sind lebendige, multidimensionale Farbtöne. Sarah findet für jede Persönlichkeit die perfekte chromatische Balance.</p>
+                        </div>
+                    </div>
+
+                    <!-- Stylist 3: Marc Voigt -->
+                    <div class="team-card hover-target">
+                        <div class="team-img-wrap">
+                            <img src="images/stylist_marc.png" alt="Marc Voigt" class="team-img">
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Marc Voigt</h3>
+                            <div class="team-title">Balayage Specialist</div>
+                            <p class="team-bio">Marc verbindet moderne Streetstyle-Trends mit feinen Freihandtechniken. Experte für natürliche Strähnen und Wellen.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontakt & Buchung Section -->
+        <section class="contact" id="contact">
+            <div class="container contact-grid">
+                
+                <div class="contact-info-column">
+                    <div class="contact-details">
+                        <span class="section-label">05 / VERBINDUNG</span>
+                        <h2>Besuchen Sie uns.</h2>
+                        
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-label">Atelier Adresse</div>
+                            <div class="contact-detail-value">Viktoriastraße 16<br>44787 Bochum</div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-label">Direkter Draht</div>
+                            <div class="contact-detail-value">0234 9160 777</div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 5px;">Termine vorzugsweise telefonisch</div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-label">Öffnungszeiten</div>
+                            <div class="contact-detail-value-body">Dienstag – Freitag: 10:00 – 19:00 Uhr</div>
+                            <div class="contact-detail-value-body">Samstag: 10:00 – 15:30 Uhr</div>
+                            <div class="contact-detail-value-body" style="color: var(--accent-highlight);">Montag & Sonntag: Ruhetag</div>
+                        </div>
+                    </div>
+
+                    <div class="cocktail-note">
+                        <h4>Die Honey-Bar</h4>
+                        <p>
+                            Unsere integrierte Cocktailbar öffnet exklusiv zu besonderen Anlässen, Vernissagen und Event-Abenden im Salon. Ankündigungen und Einladungen finden Sie direkt im Atelier.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="booking-form-wrap">
+                    
+                    <!-- Success View Overlay -->
+                    <div class="success-overlay" id="successOverlay">
+                        <div class="success-icon">✓</div>
+                        <h3 class="success-title">Anfrage versendet.</h3>
+                        <p class="success-desc">Wir prüfen Ihren Wunschtermin und kontaktieren Sie umgehend telefonisch zur Bestätigung.</p>
+                        <button class="btn-premium btn-outline hover-target" id="resetFormBtn"><span>Neue Anfrage</span></button>
+                    </div>
+
+                    <h3 style="font-size: 2.2rem; color: var(--accent-primary); margin-bottom: 3rem;">Terminanfrage</h3>
+                    
+                    <form id="bookingForm" autocomplete="off" onsubmit="handleFormSubmit(event)">
+                        
+                        <div class="form-group">
+                            <input type="text" id="formName" class="form-input hover-target" placeholder=" " required>
+                            <label for="formName" class="form-label">Name</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="tel" id="formPhone" class="form-input hover-target" placeholder=" " required>
+                            <label for="formPhone" class="form-label">Telefonnummer</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="date" id="formDate" class="form-input hover-target" placeholder=" " required>
+                            <label for="formDate" class="form-label">Wunschdatum</label>
+                        </div>
+
+                        <div class="form-group select-wrapper">
+                            <select id="formService" class="form-input hover-target" required>
+                                <option value="" disabled selected hidden></option>
+                                <option value="Haarschnitt">Haarschnitt</option>
+                                <option value="Colorist">Colorist</option>
+                                <option value="Balayage">Balayage</option>
+                                <option value="Styling">Event/Brautstyling</option>
+                            </select>
+                            <label for="formService" class="form-label">Gewünschte Leistung</label>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea id="formMessage" class="form-input hover-target" placeholder=" "></textarea>
+                            <label for="formMessage" class="form-label">Besondere Wünsche oder Fragen (Optional)</label>
+                        </div>
+
+                        <button type="submit" class="btn-premium btn-submit hover-target">
+                            <span>Anfrage absenden</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">HONEY<span>.</span></div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="social-link hover-target" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Jörg Maffei. Honey-Hair-Bar. Alle Rechte vorbehalten.</div>
+                <div class="footer-links">
+                    <span class="footer-link hover-target" onclick="toggleModal('impressumModal', true)">Impressum</span>
+                    <span class="footer-link hover-target" onclick="toggleModal('datenschutzModal', true)">Datenschutz</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close hover-target" id="lightboxClose" aria-label="Schließen">&times;</button>
+        <div class="lightbox-content">
+            <img src="" alt="Großansicht" class="lightbox-img" id="lightboxImg">
+        </div>
+    </div>
+
+    <!-- Impressum Modal -->
+    <div class="modal" id="impressumModal">
+        <div class="modal-wrapper">
+            <button class="modal-close hover-target" onclick="toggleModal('impressumModal', false)" aria-label="Schließen">&times;</button>
+            <div class="modal-content">
+                <h3>Impressum</h3>
+                <p><strong>Honey-Hair-Bar</strong><br>Viktoriastraße 16<br>44787 Bochum</p>
+                
+                <h4>Vertreten durch:</h4>
+                <p>Jörg Maffei</p>
+
+                <h4>Kontakt:</h4>
+                <p>Telefon: 0234 9160 777<br>E-Mail: atelier@honey-hair-bar.de</p>
+
+                <h4>Umsatzsteuer-ID:</h4>
+                <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>DE 123 456 789 (Muster)</p>
+
+                <h4>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:</h4>
+                <p>Jörg Maffei<br>Viktoriastraße 16<br>44787 Bochum</p>
+
+                <h4>Streitschlichtung:</h4>
+                <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr" target="_blank" style="color: var(--accent-highlight); text-decoration: underline;">https://ec.europa.eu/consumers/odr</a>.<br>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Datenschutz Modal -->
+    <div class="modal" id="datenschutzModal">
+        <div class="modal-wrapper">
+            <button class="modal-close hover-target" onclick="toggleModal('datenschutzModal', false)" aria-label="Schließen">&times;</button>
+            <div class="modal-content">
+                <h3>Datenschutzerklärung</h3>
+                
+                <h4>1. Datenschutz auf einen Blick</h4>
+                <p>Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können. Nachfolgend informieren wir Sie darüber, welche Daten wir erheben und wie wir sie verarbeiten.</p>
+
+                <h4>2. Verantwortliche Stelle</h4>
+                <p>Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:<br>Jörg Maffei<br>Viktoriastraße 16<br>44787 Bochum<br>E-Mail: atelier@honey-hair-bar.de</p>
+
+                <h4>3. Datenerfassung auf unserer Website</h4>
+                <p><strong>Terminanfrageformular:</strong> Wenn Sie uns per Formular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+                <p>Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO) oder auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) falls diese abgefragt wurde.</p>
+
+                <h4>4. Ihre Rechte</h4>
+                <p>Sie haben jederzeit das Recht, unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung, Sperrung oder Löschung dieser Daten zu verlangen. Wenden Sie sich hierzu gerne an die oben genannte Adresse.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ----------------------------------------------------
+       JAVASCRIPT LOGIC
+       ---------------------------------------------------- */
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursorDot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+        });
+
+        const hoverTargets = document.querySelectorAll('.hover-target');
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                document.body.classList.add('hover-active');
+            });
+            target.addEventListener('mouseleave', () => {
+                document.body.classList.remove('hover-active');
+            });
+        });
+
+        // Sticky & Fading Header Navigation
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mainNav.classList.toggle('active');
+        });
+
+        // Close Mobile Menu on link click
+        const navLinks = document.querySelectorAll('.nav-link, .nav-cta');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+            });
+        });
+
+        // --- SIGNATURE ELEMENT: Scroll-linked Split Headline Animation ---
+        const partLeft = document.getElementById('partLeft');
+        const partRight = document.getElementById('partRight');
+        const heroBg = document.getElementById('heroBg');
+        
+        // Optimize Scroll Listener using requestAnimationFrame
+        let lastScrollY = 0;
+        let ticking = false;
+
+        function updateHeroScrollEffects() {
+            const scrollY = window.scrollY;
+            const screenHeight = window.innerHeight;
+            
+            // Only animate if hero is still in view
+            if (scrollY <= screenHeight) {
+                const progress = scrollY / screenHeight;
+                
+                // Drift calculations
+                // left part drifts left (-X) and slightly up (-Y)
+                const driftLeftX = progress * -120;
+                const driftLeftY = progress * -30;
+                
+                // right part drifts right (+X) and slightly down (+Y)
+                const driftRightX = progress * 120;
+                const driftRightY = progress * 30;
+                
+                // background zooms in slightly
+                const bgScale = 1.05 + (progress * 0.1);
+                
+                // apply styles
+                if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                    partLeft.style.transform = `translate3d(${driftLeftX}px, ${driftLeftY}px, 0)`;
+                    partRight.style.transform = `translate3d(${driftRightX}px, ${driftRightY}px, 0)`;
+                    heroBg.style.transform = `scale(${bgScale})`;
+                    
+                    // opacity fades out slowly
+                    partLeft.style.opacity = 1 - (progress * 1.2);
+                    partRight.style.opacity = 1 - (progress * 1.2);
+                }
+            }
+            
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            lastScrollY = window.scrollY;
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateHeroScrollEffects();
+                });
+                ticking = true;
+            }
+        });
+
+        // Navigation Active State Update
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').slice(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // --- GALERIE: Lightbox Modal ---
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const src = item.getAttribute('data-src');
+                lightboxImg.setAttribute('src', src);
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Lock scroll
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = ''; // Unlock scroll
+            setTimeout(() => {
+                lightboxImg.setAttribute('src', '');
+            }, 300);
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                toggleModal('impressumModal', false);
+                toggleModal('datenschutzModal', false);
+            }
+        });
+
+        // --- IMPRESSUM / DATENSCHUTZ: Modals ---
+        function toggleModal(modalId, show) {
+            const modal = document.getElementById(modalId);
+            if (show) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close modal clicking outside the box
+        const modals = document.querySelectorAll('.modal');
+        modals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    toggleModal(modal.getAttribute('id'), false);
+                }
+            });
+        });
+
+        // --- KONTAKTFORMULAR: Handling ---
+        const bookingForm = document.getElementById('bookingForm');
+        const successOverlay = document.getElementById('successOverlay');
+        const resetFormBtn = document.getElementById('resetFormBtn');
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            // Validate and show animated confirmation overlay
+            if (bookingForm.checkValidity()) {
+                successOverlay.classList.add('active');
+            }
+        }
+
+        resetFormBtn.addEventListener('click', () => {
+            bookingForm.reset();
+            successOverlay.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
